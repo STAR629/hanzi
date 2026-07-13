@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小书虫识字 - 技术支持</title>
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --primary-dark: #388E3C;
+            --text: #2C3E50;
+            --secondary: #7F8C8D;
+            --bg: #FAF8F1;
+            --card: #FFFFFF;
+            --border: #E8E8E8;
+            --accent: #FF9800;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+        .app-icon {
+            width: 88px;
+            height: 88px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 44px;
+            box-shadow: 0 8px 24px rgba(76, 175, 80, 0.3);
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .header .subtitle {
+            font-size: 14px;
+            color: var(--secondary);
+        }
+        .badge {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            font-size: 13px;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-top: 12px;
+        }
+        .section {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+        .section h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section h2 .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .section h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+            margin: 18px 0 8px;
+        }
+        .section p {
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+        .section ul {
+            list-style: none;
+            padding: 0;
+        }
+        .section ul li {
+            font-size: 14px;
+            color: var(--text);
+            padding: 6px 0 6px 24px;
+            position: relative;
+        }
+        .section ul li::before {
+            content: "✓";
+            position: absolute;
+            left: 6px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+        }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-question {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .faq-question .q-icon {
+            background: var(--accent);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 6px;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+        .faq-answer {
+            font-size: 14px;
+            color: var(--secondary);
+            padding-left: 30px;
+        }
+        .contact-box {
+            background: linear-gradient(135deg, #E8F5E9, #F1F8E9);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        .contact-box .email {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin: 8px 0;
+            display: inline-block;
+        }
+        .contact-box .email a {
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+        .contact-box .email a:hover {
+            text-decoration: underline;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .feature-card {
+            background: #F8F9FA;
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+        }
+        .feature-card .emoji {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+        .feature-card .title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .feature-card .desc {
+            font-size: 12px;
+            color: var(--secondary);
+            margin-top: 2px;
+        }
+        .info-table {
+            width: 100%;
+            font-size: 14px;
+        }
+        .info-table tr {
+            border-bottom: 1px solid var(--border);
+        }
+        .info-table tr:last-child { border-bottom: none; }
+        .info-table td {
+            padding: 10px 0;
+        }
+        .info-table td:first-child {
+            color: var(--secondary);
+            width: 40%;
+        }
+        .info-table td:last-child {
+            color: var(--text);
+            font-weight: 500;
+        }
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: var(--secondary);
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        @media (max-width: 600px) {
+            .container { padding: 24px 16px 40px; }
+            .section { padding: 20px; }
+            .header h1 { font-size: 24px; }
+            .feature-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <div class="app-icon">📚</div>
+            <h1>小书虫识字</h1>
+            <p class="subtitle">技术支持</p>
+            <span class="badge">陪伴孩子快乐识字</span>
+        </div>
+
+        <!-- App 简介 -->
+        <div class="section">
+            <h2><span class="icon">📖</span>应用简介</h2>
+            <p>「小书虫识字」是一款专为 3-12 岁儿童设计的汉字识字学习应用，以动物森林为主题，通过科学的学习方法与趣味游戏，让孩子在轻松愉快的氛围中识字、爱识字。</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="emoji">🎯</div>
+                    <div class="title">CAT 自适应测评</div>
+                    <div class="desc">精准评估识字量</div>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">🔄</div>
+                    <div class="title">科学复习机制</div>
+                    <div class="desc">艾宾浩斯记忆曲线</div>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">🎮</div>
+                    <div class="title">趣味识字游戏</div>
+                    <div class="desc">听音选字 / 字卡翻翻乐</div>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">📊</div>
+                    <div class="title">识字成长报告</div>
+                    <div class="desc">PDF 报告 + 能力雷达</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 常见问题 -->
+        <div class="section">
+            <h2><span class="icon">❓</span>常见问题</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="q-icon">Q</span>
+                    <span>如何开始测试孩子的识字量？</span>
+                </div>
+                <div class="faq-answer">
+                    打开 App，在首页点击「识字测试」即可开始。测试采用 CAT 自适应算法，会根据孩子答题情况自动调整题目难度，通常 15-25 题即可完成一次评估。
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="q-icon">Q</span>
+                    <span>订阅后如何恢复购买？</span>
+                </div>
+                <div class="faq-answer">
+                    进入「设置 → 订阅」，点击「恢复购买」按钮，使用购买时相同的 Apple ID 登录即可恢复。家庭共享成员也可自动享受订阅权益。
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="q-icon">Q</span>
+                    <span>如何取消自动续费订阅？</span>
+                </div>
+                <div class="faq-answer">
+                    前往 iPhone「设置 → Apple ID → 订阅」，找到「小书虫识字」点击取消即可。取消后仍可享受当前订阅期内的全部权益。
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="q-icon">Q</span>
+                    <span>支持多个孩子使用吗？</span>
+                </div>
+                <div class="faq-answer">
+                    Pro 用户可在「设置 → 儿童档案」中创建多个孩子档案，每个孩子独立记录学习进度与测试历史，方便多孩家庭共用一台设备。
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="q-icon">Q</span>
+                    <span>朗读没有声音怎么办？</span>
+                </div>
+                <div class="faq-answer">
+                    请检查：① iPhone 侧边静音开关是否关闭；②「设置 → 声音与触感」音量是否正常；③ App 内「设置 → 自动播放读音」是否开启；④ 朗读语速可在设置中切换慢速/标准/快速三档。
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="q-icon">Q</span>
+                    <span>如何清除测试记录重新开始？</span>
+                </div>
+                <div class="faq-answer">
+                    进入「设置 → 数据管理」，可选择「清除所有测试记录」或「完全清除数据」。操作前请谨慎确认，清除后无法恢复。
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="q-icon">Q</span>
+                    <span>支持哪些设备？</span>
+                </div>
+                <div class="faq-answer">
+                    支持 iOS 17.0 及以上版本的 iPhone 和 iPad 设备，已针对竖屏使用优化，建议使用竖屏获得最佳学习体验。
+                </div>
+            </div>
+        </div>
+
+        <!-- 应用信息 -->
+        <div class="section">
+            <h2><span class="icon">ℹ️</span>应用信息</h2>
+            <table class="info-table">
+                <tr>
+                    <td>应用名称</td>
+                    <td>小书虫识字</td>
+                </tr>
+                <tr>
+                    <td>支持系统</td>
+                    <td>iOS 17.0 及以上</td>
+                </tr>
+                <tr>
+                    <td>适用年龄</td>
+                    <td>3-12 岁</td>
+                </tr>
+                <tr>
+                    <td>支持设备</td>
+                    <td>iPhone / iPad</td>
+                </tr>
+                <tr>
+                    <td>应用类别</td>
+                    <td>教育</td>
+                </tr>
+                <tr>
+                    <td>语言</td>
+                    <td>简体中文</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 联系方式 -->
+        <div class="section">
+            <h2><span class="icon">📧</span>联系我们</h2>
+            <p>如果您在使用过程中遇到任何问题，或对 App 有建议反馈，欢迎通过以下方式与我们联系，我们通常会在 1-2 个工作日内回复。</p>
+            <div class="contact-box">
+                <p style="font-size: 14px; color: var(--secondary); margin-bottom: 4px;">客服邮箱</p>
+                <p class="email"><a href="mailto:t9search@163.com">t9search@163.com</a></p>
+                <p style="font-size: 12px; color: var(--secondary);">请在邮件中注明：设备型号、iOS 版本、问题截图（如有）</p>
+            </div>
+        </div>
+
+        <!-- 相关链接 -->
+        <div class="section">
+            <h2><span class="icon">🔗</span>相关链接</h2>
+            <table class="info-table">
+                <tr>
+                    <td>隐私政策</td>
+                    <td><a href="https://star629.github.io/hanzi/privacy-policy.html" style="color: var(--primary-dark);">查看隐私政策</a></td>
+                </tr>
+                <tr>
+                    <td>用户协议</td>
+                    <td><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" style="color: var(--primary-dark);">苹果官方 EULA</a></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <p>© 2026 小书虫识字 · All Rights Reserved</p>
+            <p style="margin-top: 4px;">本应用尊重并保护所有用户的隐私</p>
+        </div>
+    </div>
+</body>
+</html>
